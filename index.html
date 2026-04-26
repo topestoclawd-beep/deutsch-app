@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Max &amp; Lena — Deutsch B1</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#f0efea;min-height:100vh}
+#app{max-width:430px;margin:0 auto;min-height:100vh;background:#fff;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.screen{flex:1;display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.topbar{position:sticky;top:0;background:#fff;border-bottom:1px solid #e8e6e0;padding:12px 16px;display:flex;align-items:center;gap:12px;z-index:10;min-height:52px}
+.topbar-title{font-weight:600;font-size:16px;flex:1;color:#1a1a1a}
+.topbar-sub{font-size:12px;color:#888;margin-top:1px}
+.content{flex:1;padding:16px;overflow-y:auto}
+.bottombar{position:sticky;bottom:0;background:#fff;border-top:1px solid #e8e6e0;padding:12px 16px;display:flex;gap:10px;align-items:center}
+.btn{border:1.5px solid #d0cec8;border-radius:12px;padding:14px 20px;font-size:15px;font-weight:500;background:#fff;color:#1a1a1a;cursor:pointer;font-family:inherit;transition:background 0.1s}
+.btn:active{background:#f0efea}
+.btn-fill{background:#1a1a1a;color:#fff;border-color:#1a1a1a;flex:1}
+.btn-fill:active{background:#333}
+.btn-max{background:#c8220a;color:#fff;border-color:#c8220a}
+.btn-max:active{background:#a81c08}
+.btn-lena{background:#0a7a5e;color:#fff;border-color:#0a7a5e}
+.btn-lena:active{background:#086349}
+.btn-ghost{background:transparent;border-color:transparent;color:#888;padding:14px 12px}
+.btn-ghost:active{background:#f0efea}
+.tutor-card{border:1.5px solid #e8e6e0;border-radius:20px;padding:20px;margin-bottom:14px;cursor:pointer;transition:border-color 0.15s,transform 0.1s;background:#fff}
+.tutor-card:active{transform:scale(0.98);background:#fafaf8}
+.avatar{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:600}
+.lesson-row{border:1px solid #e8e6e0;border-radius:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;display:flex;align-items:center;gap:14px;background:#fff;transition:background 0.1s}
+.lesson-row:active{background:#fafaf8}
+.lesson-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;flex-shrink:0}
+.badge{display:inline-block;font-size:11px;font-weight:600;padding:3px 9px;border-radius:8px;letter-spacing:0.3px}
+.badge-a1{background:#e8f1fc;color:#1558a8}
+.badge-a2{background:#e6f5ec;color:#1a6b35}
+.badge-b1{background:#fef3e2;color:#8a5a0a}
+.progress-bar{height:5px;background:#e8e6e0;border-radius:5px;overflow:hidden;margin:8px 0 16px}
+.progress-fill{height:100%;border-radius:5px;transition:width 0.4s}
+.step-row{display:flex;gap:6px;align-items:center;justify-content:center;padding:8px 0}
+.step-pip{width:8px;height:8px;border-radius:50%;background:#e0ded8}
+.step-pip.done{background:#999}
+.step-pip.active{width:24px;border-radius:4px}
+.card{background:#f8f7f3;border-radius:14px;padding:16px;margin-bottom:12px}
+.conj-table{width:100%;border-collapse:collapse}
+.conj-table tr{border-bottom:1px solid #e8e6e0}
+.conj-table tr:last-child{border-bottom:none}
+.conj-table td{padding:9px 6px;font-size:15px;vertical-align:top}
+.conj-table td:first-child{color:#888;width:36%;font-size:14px}
+.conj-table td:nth-child(2){font-weight:600;width:30%}
+.conj-table td:last-child{color:#aaa;font-size:12px}
+.example-box{background:#fff;border:1px solid #e8e6e0;border-radius:12px;padding:13px 15px;margin:12px 0;font-size:14px;line-height:1.6;color:#555}
+.input-field{width:100%;border:1.5px solid #d0cec8;border-radius:12px;padding:14px;font-size:16px;font-family:inherit;background:#fff;color:#1a1a1a;outline:none;margin-top:10px}
+.input-field:focus{border-color:#888}
+.check-result{border-radius:12px;padding:13px 15px;margin-top:10px;font-size:14px;font-weight:500}
+.check-ok{background:#e6f5ec;color:#1a6b35}
+.check-no{background:#fde8e8;color:#a82020}
+.vocab-flip{border:1.5px solid #e8e6e0;border-radius:16px;padding:18px;margin-bottom:12px;cursor:pointer;background:#fff;min-height:80px;transition:background 0.15s;user-select:none}
+.vocab-flip:active{background:#f8f7f3}
+.vocab-de{font-size:19px;font-weight:600;color:#1a1a1a;margin-bottom:4px}
+.vocab-en{font-size:15px;color:#555;margin-top:4px}
+.vocab-ex{font-size:13px;color:#888;margin-top:8px;line-height:1.5;border-top:1px solid #f0efea;padding-top:8px}
+.flip-hint{font-size:12px;color:#bbb;text-align:center;margin-bottom:10px}
+.roleplay-bubble{border-radius:14px;padding:13px 15px;margin-bottom:8px;font-size:14px;line-height:1.5}
+.bubble-other{background:#f0efea;color:#333}
+.bubble-you{background:#1a1a1a;color:#fff}
+.bubble-you-label{color:rgba(255,255,255,0.6)}
+.bubble-label{font-size:11px;font-weight:600;opacity:0.65;display:block;margin-bottom:4px}
+.sample-box{background:#f8f7f3;border-left:3px solid #d0cec8;border-radius:0 12px 12px 0;padding:13px 15px;font-size:14px;color:#555;line-height:1.6;margin-top:14px;font-style:italic}
+.mission-box{background:#1a1a1a;color:#fff;border-radius:18px;padding:20px;margin-bottom:4px}
+.mission-title{font-size:11px;font-weight:700;color:rgba(255,255,255,0.5);letter-spacing:1px;margin-bottom:10px}
+.quiz-q{font-size:17px;font-weight:600;color:#1a1a1a;margin-bottom:6px}
+.quiz-de{font-size:22px;font-weight:700;color:#1a1a1a;margin-bottom:4px}
+.quiz-option{border:1.5px solid #e8e6e0;border-radius:14px;padding:16px 18px;margin-bottom:10px;cursor:pointer;font-size:16px;font-weight:500;background:#fff;width:100%;text-align:left;font-family:inherit;transition:background 0.1s}
+.quiz-option:active{background:#f8f7f3}
+.quiz-correct{background:#e6f5ec;border-color:#1a6b35;color:#1a6b35}
+.quiz-wrong{background:#fde8e8;border-color:#a82020;color:#a82020}
+.complete-icon{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;margin:0 auto 20px}
+.home-logo{font-size:28px;font-weight:700;color:#1a1a1a;letter-spacing:-0.5px}
+.home-sub{font-size:14px;color:#888;margin-top:4px;margin-bottom:28px}
+.info-strip{background:#f0efea;border-radius:14px;padding:14px 16px;font-size:13px;color:#666;line-height:1.6;margin-top:20px}
+.streak-badge{background:#f8f2e0;border-radius:10px;padding:8px 14px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#8a5a0a}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const D={
+  max:[
+    {id:1,level:'A1',title:'Grüße & Vorstellen',sub:'Greetings & Introductions',
+     grammar:{title:'Das Verb "sein" — to be',
+      rows:[['ich','bin','I am'],['du','bist','you are'],['er / sie / es','ist','he / she / it is'],['wir','sind','we are'],['ihr','seid','you all are'],['sie / Sie','sind','they / you (formal) are']],
+      ex:'"Ich bin Murat." · "Ich bin aus der Türkei." · "Wir sind in Turgi."',
+      q:'Du ___ aus der Türkei.',ans:'bist',hint:'du → ?'},
+     vocab:[
+      {de:'Hallo!',en:'Hello!',ex:'Hallo! Ich bin Murat.'},
+      {de:'Guten Tag',en:'Good day (formal)',ex:'Guten Tag! Wie heißen Sie?'},
+      {de:'Ich heiße ...',en:'My name is ...',ex:'Ich heiße Murat Alver.'},
+      {de:'Woher kommen Sie?',en:'Where are you from?',ex:'Woher kommen Sie? — Aus der Türkei.'},
+      {de:'Schön, Sie kennenzulernen',en:'Nice to meet you',ex:'Schön, Sie kennenzulernen!'}],
+     roleplay:{scene:'Your neighbor in Turgi introduces herself at your door.',
+      lines:[{s:'Nachbarin',y:false,t:'Hallo! Ich bin Maria — Ihre Nachbarin.'},{s:'Du',y:true,t:'[Introduce yourself — name + where you\'re from]'},{s:'Nachbarin',y:false,t:'Ah! Woher kommen Sie?'},{s:'Du',y:true,t:'[Say where you\'re from + that you live in Turgi]'},{s:'Nachbarin',y:false,t:'Willkommen in Turgi! Schön, Sie kennenzulernen.'}],
+      sample:'Hallo! Ich heiße Murat Alver. Ich komme aus der Türkei. Wir wohnen jetzt in Turgi. Schön, Sie kennenzulernen!'},
+     mission:'Tomorrow morning — say "Guten Morgen!" to one neighbor or the Migros cashier. One greeting. You\'ve started.'},
+    {id:2,level:'A1',title:'Zahlen 1–20',sub:'Numbers 1–20',
+     grammar:{title:'Zahlen 1–20 (Numbers)',
+      rows:[['1–5','eins, zwei, drei, vier, fünf',''],['6–10','sechs, sieben, acht, neun, zehn',''],['11–13','elf, zwölf, dreizehn','irregular — memorize!'],['14–20','vierzehn … zwanzig','regular']],
+      ex:'"Wie alt bist du?" — "Ich bin 45 Jahre alt." · "Ich bin 38 Jahre alt."',
+      q:'Wie ___ bist du?',ans:'alt',hint:'"How old are you?" → Wie ___ …?'},
+     vocab:[
+      {de:'die Zahl',en:'the number',ex:'Was ist die Hausnummer? — Die Zahl ist zwölf.'},
+      {de:'Wie alt bist du?',en:'How old are you?',ex:'Wie alt bist du? — Ich bin 45 Jahre alt.'},
+      {de:'das Jahr',en:'the year',ex:'Ich lebe seit drei Jahren in der Schweiz.'},
+      {de:'das Alter',en:'age',ex:'Mein Alter ist 45 Jahre.'},
+      {de:'wie viele?',en:'how many?',ex:'Wie viele Zimmer hat die Wohnung?'}],
+     roleplay:{scene:'Filling in a form at the Einwohnerkontrolle in Turgi.',
+      lines:[{s:'Sachbearbeiterin',y:false,t:'Guten Tag. Wie heißen Sie?'},{s:'Du',y:true,t:'[Full name]'},{s:'Sachbearbeiterin',y:false,t:'Und wie alt sind Sie?'},{s:'Du',y:true,t:'[Your age]'},{s:'Sachbearbeiterin',y:false,t:'Danke. Hausnummer?'},{s:'Du',y:true,t:'[Your house number]'}],
+      sample:'Guten Tag. Ich heiße Murat Alver. Ich bin 45 Jahre alt. Meine Hausnummer ist sieben.'},
+     mission:'Count the floors in your building. Write the number in German. "Es gibt ___ Stockwerke."'},
+    {id:3,level:'A1',title:'Wochentage',sub:'Days of the Week',
+     grammar:{title:'Die Wochentage',
+      rows:[['am Montag','on Monday',''],['am Dienstag','on Tuesday',''],['am Mittwoch','on Wednesday',''],['am Donnerstag','on Thursday',''],['am Freitag','on Friday',''],['am Samstag / Sonntag','Saturday / Sunday','am Wochenende']],
+      ex:'"Heute ist Montag." · "Morgen ist Dienstag." · "Am Wochenende gehe ich wandern."',
+      q:'Heute ist Montag. ___ ist Dienstag.',ans:'Morgen',hint:'"Tomorrow" in German?'},
+     vocab:[
+      {de:'heute',en:'today',ex:'Heute ist Montag.'},
+      {de:'morgen',en:'tomorrow',ex:'Morgen fahre ich nach Zürich.'},
+      {de:'gestern',en:'yesterday',ex:'Gestern war Sonntag.'},
+      {de:'am Wochenende',en:'at the weekend',ex:'Am Wochenende fahren wir Ski.'},
+      {de:'übermorgen',en:'day after tomorrow',ex:'Übermorgen habe ich einen Termin.'}],
+     roleplay:{scene:'Neighbor asks if you\'re free Saturday for a barbecue.',
+      lines:[{s:'Nachbar',y:false,t:'Hallo Murat! Haben Sie am Samstag Zeit? Wir grillen.'},{s:'Du',y:true,t:'[Say yes, Saturday works]'},{s:'Nachbar',y:false,t:'Super! Um 18 Uhr. Kommt Nihan auch?'},{s:'Du',y:true,t:'[Say yes, you\'ll both come]'},{s:'Nachbar',y:false,t:'Sehr schön! Bis Samstag dann!'}],
+      sample:'Hallo! Ja, am Samstag haben wir Zeit. Sehr gerne! Wir kommen beide. Bis Samstag!'},
+     mission:'For 3 mornings this week — write the German day in your phone notes when you wake up. "Heute ist ___."'},
+    {id:4,level:'A1',title:'Monate & Jahreszeiten',sub:'Months & Seasons',
+     grammar:{title:'Im + Monat / In der + Jahreszeit',
+      rows:[['im Januar … März','Jan / Feb / Mar',''],['im April … Juni','Apr / May / Jun',''],['im Juli … September','Jul / Aug / Sep',''],['im Oktober … Dezember','Oct / Nov / Dec',''],['im Frühling / Sommer','spring / summer',''],['im Herbst / Winter','autumn / winter','']],
+      ex:'"Wir sind im Juli 2023 in die Schweiz gekommen." · "Im Winter fahren wir Ski."',
+      q:'___ ist die kälteste Jahreszeit.',ans:'Winter',hint:'Which season is coldest?'},
+     vocab:[
+      {de:'der Frühling',en:'spring',ex:'Im Frühling blühen die Blumen.'},
+      {de:'der Sommer',en:'summer',ex:'Im Sommer ist es warm in der Schweiz.'},
+      {de:'der Herbst',en:'autumn / fall',ex:'Im Herbst sammle ich Pilze.'},
+      {de:'der Winter',en:'winter',ex:'Im Winter fahren wir nach Laax.'},
+      {de:'das Datum',en:'the date',ex:'Das Datum heute ist der 26. April 2026.'}],
+     roleplay:{scene:'Making a doctor appointment for next month.',
+      lines:[{s:'Arzthelferin',y:false,t:'Arztpraxis Meier, guten Tag.'},{s:'Du',y:true,t:'[Hello — say you\'d like an appointment]'},{s:'Arzthelferin',y:false,t:'Für wann? Im Mai?'},{s:'Du',y:true,t:'[Confirm May, suggest a week]'},{s:'Arzthelferin',y:false,t:'Der 15. Mai um 10 Uhr?'},{s:'Du',y:true,t:'[Confirm]'}],
+      sample:'Guten Tag. Ich möchte einen Termin machen. Ja, im Mai — der 15. Mai um 10 Uhr ist gut. Danke!'},
+     mission:'Find your next calendar event. Say the full date out loud in German: "Am ___ im Monat ___ um ___ Uhr."'},
+    {id:5,level:'A1',title:'Haben & Wohnen',sub:'Having & Living',
+     grammar:{title:'Das Verb "haben" — to have',
+      rows:[['ich','habe','I have'],['du','hast','you have'],['er / sie / es','hat','he / she / it has'],['wir','haben','we have'],['ihr','habt','you all have'],['sie / Sie','haben','they / you (formal) have']],
+      ex:'"Ich habe eine Wohnung in Turgi." · "Wir haben ein neues Haus in Ehrendingen."',
+      q:'Wir ___ ein Haus in Ehrendingen.',ans:'haben',hint:'wir → ?'},
+     vocab:[
+      {de:'die Wohnung',en:'the apartment',ex:'Wir haben eine schöne Wohnung in Turgi.'},
+      {de:'das Haus',en:'the house',ex:'Unser neues Haus ist in Ehrendingen.'},
+      {de:'die Küche',en:'the kitchen',ex:'Die Küche hat Electrolux-Geräte.'},
+      {de:'das Schlafzimmer',en:'the bedroom',ex:'Wir haben drei Schlafzimmer.'},
+      {de:'das Wohnzimmer',en:'the living room',ex:'Im Wohnzimmer haben wir einen großen Fernseher.'}],
+     roleplay:{scene:'A colleague asks about your new house in Ehrendingen.',
+      lines:[{s:'Kollegin',y:false,t:'Murat! Ich höre, Sie kaufen ein Haus?'},{s:'Du',y:true,t:'[Say yes, a new build in Ehrendingen]'},{s:'Kollegin',y:false,t:'Wie viele Zimmer?'},{s:'Du',y:true,t:'[Describe the rooms]'},{s:'Kollegin',y:false,t:'Wunderbar! Wann ziehen Sie ein?'}],
+      sample:'Ja! Wir kaufen einen Neubau in Ehrendingen. Das Haus hat drei Schlafzimmer, eine moderne Küche und ein großes Wohnzimmer. Wir ziehen nächstes Jahr ein.'},
+     mission:'Walk through your apartment. Name each room out loud in German. "Das ist die Küche. Das ist das Wohnzimmer..." All rooms!'},
+    {id:6,level:'A1',title:'Essen & Trinken',sub:'Food & Drinks',
+     grammar:{title:'Ein / Eine / Kein — indefinite articles',
+      rows:[['ein (masculine)','ein Kaffee, ein Apfel, ein Zug',''],['ein (neuter)','ein Brot, ein Bier, ein Glas',''],['eine (feminine)','eine Flasche, eine Tasse, eine Wurst',''],['kein / keine','kein Zucker, keine Milch','negation: "no / not any"']],
+      ex:'"Ich möchte einen Kaffee." · "Haben Sie eine Tasse Tee?" · "Kein Problem!"',
+      q:'Ich möchte ___ Kaffee.',ans:'einen',hint:'Kaffee is masculine → ein becomes...?'},
+     vocab:[
+      {de:'das Brot',en:'bread',ex:'Ich kaufe ein Brot bei der Bäckerei.'},
+      {de:'der Kaffee',en:'coffee',ex:'Ich trinke jeden Morgen einen Kaffee.'},
+      {de:'das Wasser',en:'water',ex:'Ein Glas Wasser, bitte.'},
+      {de:'das Fleisch',en:'meat',ex:'Wir essen wenig Fleisch.'},
+      {de:'der Käse',en:'cheese',ex:'Schweizer Käse ist sehr gut!'}],
+     roleplay:{scene:'Ordering breakfast at a café in Baden.',
+      lines:[{s:'Kellner',y:false,t:'Guten Morgen! Was darf es sein?'},{s:'Du',y:true,t:'[Order a coffee and something to eat]'},{s:'Kellner',y:false,t:'Möchten Sie Milch zum Kaffee?'},{s:'Du',y:true,t:'[Answer]'},{s:'Kellner',y:false,t:'Kommt sofort! Noch etwas?'},{s:'Du',y:true,t:'[Ask for the bill]'}],
+      sample:'Guten Morgen! Ich möchte einen Kaffee mit Milch und ein Croissant, bitte. — Danke. Die Rechnung, bitte.'},
+     mission:'Next time you buy something to eat or drink, name it in German in your head before you order. Even just the word. Keep a mental tally.'},
+    {id:7,level:'A1',title:'Im Restaurant',sub:'At a Restaurant',
+     grammar:{title:'Möchten — the polite modal verb',
+      rows:[['ich','möchte','I would like'],['du','möchtest','you would like'],['er / sie','möchte','he / she would like'],['wir','möchten','we would like'],['Sie','möchten','you would like (formal)']],
+      ex:'"Ich möchte die Speisekarte." · "Wir möchten einen Tisch für zwei Personen."',
+      q:'___ Sie einen Tisch reservieren?',ans:'Möchten',hint:'formal "you would like" → ?'},
+     vocab:[
+      {de:'die Speisekarte',en:'the menu',ex:'Die Speisekarte, bitte.'},
+      {de:'die Rechnung',en:'the bill',ex:'Die Rechnung, bitte!'},
+      {de:'der Tisch',en:'the table',ex:'Haben Sie einen Tisch für zwei?'},
+      {de:'bestellen',en:'to order',ex:'Ich möchte jetzt bestellen.'},
+      {de:'Mit Karte, bitte',en:'By card, please',ex:'Mit Karte oder bar? — Mit Karte, bitte.'}],
+     roleplay:{scene:'Booking a table at a restaurant in Baden for Saturday.',
+      lines:[{s:'Restaurant',y:false,t:'Restaurant Ochsen, guten Tag.'},{s:'Du',y:true,t:'[Say you\'d like to book a table — for 2, Saturday at 7pm]'},{s:'Restaurant',y:false,t:'Am Samstag um 19 Uhr — für wie viele Personen?'},{s:'Du',y:true,t:'[Two people]'},{s:'Restaurant',y:false,t:'Kein Problem! Auf welchen Namen?'},{s:'Du',y:true,t:'[Give your name]'}],
+      sample:'Guten Tag. Ich möchte einen Tisch reservieren. Für zwei Personen, am Samstag um 19 Uhr. Auf den Namen Alver.'},
+     mission:'Next time you eat out — try to say your order in German, even if you switch to English after. "Ich möchte..." is all you need.'},
+    {id:8,level:'A1',title:'Das Wetter',sub:'The Weather',
+     grammar:{title:'Es ist / Es gibt — describing weather',
+      rows:[['Es ist sonnig.','It is sunny.',''],['Es ist bewölkt.','It is cloudy.',''],['Es ist kalt / warm.','It is cold / warm.',''],['Es regnet.','It is raining.','regen = to rain'],['Es schneit.','It is snowing.','schneien = to snow'],['Es gibt Gewitter.','There is a thunderstorm.','']],
+      ex:'"Wie ist das Wetter heute?" — "Es ist sonnig und warm. Perfekt für ein E-Bike-Tour!"',
+      q:'Es ___ heute.',ans:'regnet',hint:'It is raining → Es ___t.'},
+     vocab:[
+      {de:'das Wetter',en:'the weather',ex:'Das Wetter in Aargau ist heute schön.'},
+      {de:'sonnig',en:'sunny',ex:'Es ist sonnig — gehen wir wandern!'},
+      {de:'bewölkt',en:'cloudy',ex:'Heute ist es bewölkt aber trocken.'},
+      {de:'der Regen',en:'rain',ex:'Nimm einen Schirm — es kommt Regen.'},
+      {de:'die Temperatur',en:'temperature',ex:'Die Temperatur ist 12 Grad.'}],
+     roleplay:{scene:'Chatting about the weather with your neighbor while taking out the recycling.',
+      lines:[{s:'Nachbar',y:false,t:'Guten Morgen, Murat! Schönes Wetter heute, oder?'},{s:'Du',y:true,t:'[Agree and say what the temperature is]'},{s:'Nachbar',y:false,t:'Ja! Perfekt für eine Velotour. Haben Sie ein E-Bike?'},{s:'Du',y:true,t:'[Say yes and something about where you ride]'},{s:'Nachbar',y:false,t:'Super! Schönen Tag noch.'}],
+      sample:'Guten Morgen! Ja, das Wetter ist wirklich schön heute. Es ist etwa 15 Grad. Ja, ich habe ein E-Bike! Ich fahre oft am Rhein entlang. Schönen Tag!'},
+     mission:'Check the weather tomorrow on your phone. Say the forecast in German to yourself. "Morgen ist es ___. Die Temperatur ist ___ Grad."'}
+  ],
+  lena:[
+    {id:1,level:'A1',title:'Grüße & Sie / du',sub:'Greetings & Formal vs Informal',
+     grammar:{title:'"Sie" (formal) vs "du" (informal)',
+      rows:[['Guten Morgen!','Good morning!','before noon'],['Guten Tag!','Good day! Hello!','noon to evening'],['Guten Abend!','Good evening!','from ~6pm'],['Auf Wiedersehen!','Goodbye! (formal)','offices, shops'],['Tschüss! / Tschau!','Bye! (informal)','friends, neighbors']],
+      ex:'At the Gemeinde → "Guten Tag" + Sie. With neighbor Sandra → "Hallo" + du.',
+      q:'Am Amt sage ich "Guten ___, Frau Meier."',ans:'Tag',hint:'Formal daytime greeting?'},
+     vocab:[
+      {de:'Guten Morgen!',en:'Good morning!',ex:'Guten Morgen! Wie geht es Ihnen?'},
+      {de:'Auf Wiedersehen',en:'Goodbye (formal)',ex:'Auf Wiedersehen! Bis nächste Woche.'},
+      {de:'Tschüss!',en:'Bye! (informal)',ex:'Tschüss! Bis morgen.'},
+      {de:'Danke schön',en:'Thank you very much',ex:'Danke schön — das ist sehr nett.'},
+      {de:'Bitte sehr',en:'You\'re welcome',ex:'Bitte sehr! Gern geschehen.'}],
+     roleplay:{scene:'You\'re at the Gemeindeverwaltung in Turgi. You have an appointment.',
+      lines:[{s:'Sachbearbeiterin',y:false,t:'Guten Tag! Womit kann ich Ihnen helfen?'},{s:'Du',y:true,t:'[Say hello formally — you have an appointment]'},{s:'Sachbearbeiterin',y:false,t:'Natürlich. Wie ist Ihr Name?'},{s:'Du',y:true,t:'[Give your full name]'},{s:'Sachbearbeiterin',y:false,t:'Danke, nehmen Sie bitte Platz.'}],
+      sample:'Guten Tag! Ich habe einen Termin. Mein Name ist Nihan Alver. Danke schön.'},
+     mission:'Practice both forms with Murat tonight! Formal: "Guten Abend, Herr Alver!" Informal: "Tschüss, Murat!" — and laugh about it.'},
+    {id:2,level:'A1',title:'Ich bin / Ich habe',sub:'sein & haben — the two pillars',
+     grammar:{title:'"sein" (to be) & "haben" (to have)',
+      rows:[['ich bin / ich habe','I am / I have',''],['du bist / du hast','you are / you have',''],['er/sie ist / er/sie hat','he/she is / has',''],['wir sind / wir haben','we are / we have','']],
+      ex:'"Ich bin Nihan. Ich bin verheiratet." · "Ich habe einen Termin um 10 Uhr."',
+      q:'Ich ___ einen Termin.',ans:'habe',hint:'appointment = something you HAVE'},
+     vocab:[
+      {de:'verheiratet',en:'married',ex:'Ich bin verheiratet.'},
+      {de:'der Ehemann',en:'husband',ex:'Mein Ehemann heißt Murat.'},
+      {de:'aus der Türkei',en:'from Turkey',ex:'Ich komme aus der Türkei.'},
+      {de:'in der Schweiz',en:'in Switzerland',ex:'Ich wohne in der Schweiz.'},
+      {de:'der Termin',en:'appointment',ex:'Ich habe einen Termin am Montag.'}],
+     roleplay:{scene:'You\'re introducing yourself at a neighborhood coffee morning (Kaffeeklatsch).',
+      lines:[{s:'Gastgeberin',y:false,t:'Willkommen! Ich bin Sandra. Und Sie?'},{s:'Du',y:true,t:'[Introduce yourself]'},{s:'Sandra',y:false,t:'Sind Sie verheiratet?'},{s:'Du',y:true,t:'[Yes, and give husband\'s name]'},{s:'Sandra',y:false,t:'Wie schön! Wohnen Sie in Turgi?'}],
+      sample:'Hallo Sandra! Ich bin Nihan. Ich komme aus der Türkei. Ich wohne seit zwei Jahren in der Schweiz. Ja, ich bin verheiratet — mein Mann heißt Murat.'},
+     mission:'Write 3 sentences about yourself in German and send them to Murat on WhatsApp. "Ich bin... Ich habe... Ich wohne..." Go!'},
+    {id:3,level:'A1',title:'Zahlen & Adressen',sub:'Numbers & Addresses',
+     grammar:{title:'Zahlen 1–100 — drei Regeln',
+      rows:[['1–12','eins bis zwölf','irregular — memorize'],['13–19','+ zehn','dreizehn, vierzehn...'],['20, 30, 40...','zwanzig, dreißig, vierzig','note: dreißig!'],['21, 32...','einundzwanzig, zweiunddreißig','units-und-tens']],
+      ex:'"Römerweg sieben, 5420 Ehrendingen." — Postleitzahl: fünftausendvierhundertzwanzig.',
+      q:'Die Postleitzahl von Ehrendingen ist 5___20.',ans:'4',hint:'5420 — say it: fünftausend...'},
+     vocab:[
+      {de:'die Adresse',en:'the address',ex:'Wie ist Ihre Adresse? — Römerweg 7, Ehrendingen.'},
+      {de:'die Hausnummer',en:'house number',ex:'Die Hausnummer ist sieben.'},
+      {de:'die Postleitzahl',en:'postal code (PLZ)',ex:'Die Postleitzahl ist 5420.'},
+      {de:'die Telefonnummer',en:'phone number',ex:'Meine Telefonnummer ist 079 ...'},
+      {de:'buchstabieren',en:'to spell (out loud)',ex:'Können Sie das buchstabieren? — A-L-V-E-R.'}],
+     roleplay:{scene:'Registering at the Einwohnerkontrolle — giving your details.',
+      lines:[{s:'Beamter',y:false,t:'Guten Tag. Name bitte?'},{s:'Du',y:true,t:'[Full name — spell surname]'},{s:'Beamter',y:false,t:'Geburtsdatum?'},{s:'Du',y:true,t:'[Your date of birth in German]'},{s:'Beamter',y:false,t:'Adresse in der Schweiz?'},{s:'Du',y:true,t:'[Your address in Turgi]'}],
+      sample:'Mein Name ist Nihan Alver — A-L-V-E-R. Geburtsdatum: 21. November 1986. Adresse: Römerweg 7, 5420 Ehrendingen.'},
+     mission:'Say your full Swiss address out loud 3 times in German. Street, number, PLZ, city. If you stumble — look it up, then do it again.'},
+    {id:4,level:'A1',title:'W-Fragen',sub:'Question Words',
+     grammar:{title:'Die W-Fragen',
+      rows:[['Wer?','Who?','Wer sind Sie?'],['Was?','What?','Was machen Sie?'],['Wo?','Where?','Wo wohnen Sie?'],['Woher?','Where from?','Woher kommen Sie?'],['Wann?','When?','Wann ist der Termin?'],['Wie?','How?','Wie geht es Ihnen?']],
+      ex:'"Wann ist der Termin?" — "Am Dienstag um 10 Uhr."',
+      q:'___ kommen Sie? — Aus der Türkei.',ans:'Woher',hint:'asking about origin/source'},
+     vocab:[
+      {de:'Wie geht es Ihnen?',en:'How are you? (formal)',ex:'Wie geht es Ihnen? — Danke, gut!'},
+      {de:'Was machen Sie?',en:'What do you do?',ex:'Ich arbeite bei GE Vernova.'},
+      {de:'Wo wohnen Sie?',en:'Where do you live?',ex:'Ich wohne in Turgi, Kanton Aargau.'},
+      {de:'Wie lange?',en:'How long?',ex:'Wie lange wohnen Sie hier? — Seit zwei Jahren.'},
+      {de:'Warum?',en:'Why?',ex:'Warum lernen Sie Deutsch? — Für das C-Permit!'}],
+     roleplay:{scene:'A new neighbor asks you friendly questions while checking the mailbox.',
+      lines:[{s:'Nachbar Thomas',y:false,t:'Hallo! Ich bin Thomas. Sie sind neu hier, oder?'},{s:'Du',y:true,t:'[Introduce yourself]'},{s:'Thomas',y:false,t:'Woher kommen Sie?'},{s:'Du',y:true,t:'[Answer]'},{s:'Thomas',y:false,t:'Wie lange wohnen Sie schon in der Schweiz?'},{s:'Du',y:true,t:'[Answer]'}],
+      sample:'Hallo Thomas! Ich bin Nihan. Ich komme aus der Türkei. Ich wohne seit fast drei Jahren in der Schweiz — seit Juli 2023.'},
+     mission:'Write one German question for each W-word you learned. At least 4 questions. They can be about anything!'},
+    {id:5,level:'A1',title:'Zu Hause',sub:'At Home',
+     grammar:{title:'der / die / das — articles',
+      rows:[['der (masculine)','der Tisch, der Garten, der Flur',''],['die (feminine)','die Küche, die Wohnung, die Treppe','many -e endings'],['das (neuter)','das Zimmer, das Bad, das Schlafzimmer','-zimmer always das!']],
+      ex:'"Das Wohnzimmer ist groß." · "Die Küche ist modern." · "Der Garten ist schön."',
+      q:'___ Schlafzimmer ist groß.',ans:'Das',hint:'Schlafzimmer → which article?'},
+     vocab:[
+      {de:'das Zimmer',en:'the room',ex:'Wie viele Zimmer hat Ihre Wohnung?'},
+      {de:'die Küche',en:'the kitchen',ex:'Die neue Küche hat Electrolux-Geräte.'},
+      {de:'das Wohnzimmer',en:'the living room',ex:'Im Wohnzimmer haben wir einen Smart TV.'},
+      {de:'das Schlafzimmer',en:'the bedroom',ex:'Das Schlafzimmer ist sehr ruhig.'},
+      {de:'die Terrasse',en:'terrace / balcony',ex:'Im Sommer sitze ich auf der Terrasse.'}],
+     roleplay:{scene:'Describing your new house in Ehrendingen to a friend.',
+      lines:[{s:'Freundin',y:false,t:'Nihan, wie ist das neue Haus in Ehrendingen?'},{s:'Du',y:true,t:'[Describe it — rooms, what you like]'},{s:'Freundin',y:false,t:'Wie viele Zimmer?'},{s:'Du',y:true,t:'[Answer]'},{s:'Freundin',y:false,t:'Klingt wunderschön! Wann könnte ich es sehen?'}],
+      sample:'Es ist wunderschön! Drei Schlafzimmer, ein großes Wohnzimmer und eine moderne Küche. Es gibt auch eine Terrasse. Es ist ein Neubau — wir ziehen nächstes Jahr ein!'},
+     mission:'Walk through your home and say "der / die / das + room" for every room out loud. "Das Wohnzimmer. Die Küche. Das Bad..." Go through every room!'},
+    {id:6,level:'A1',title:'Essen & Einkaufen',sub:'Food & Shopping',
+     grammar:{title:'Ein / Eine / Kein',
+      rows:[['ein (m/n)','ein Apfel, ein Brot','a / an'],['eine (f)','eine Flasche, eine Tüte','a / an'],['kein / keine','kein Zucker, keine Milch','no / not any']],
+      ex:'"Ich brauche eine Flasche Wasser und ein Brot." · "Kein Problem!"',
+      q:'Ich brauche ___ Flasche Wasser.',ans:'eine',hint:'Flasche is feminine'},
+     vocab:[
+      {de:'das Gemüse',en:'vegetables',ex:'Ich kaufe frisches Gemüse bei Migros.'},
+      {de:'das Obst',en:'fruit',ex:'Im Sommer esse ich viel Obst.'},
+      {de:'die Kasse',en:'checkout / till',ex:'Gehen Sie zur Kasse, bitte.'},
+      {de:'teuer / günstig',en:'expensive / cheap',ex:'Das ist zu teuer! Gibt es etwas Günstigeres?'},
+      {de:'Wie viel kostet das?',en:'How much does this cost?',ex:'Wie viel kostet das? — Drei Franken fünfzig.'}],
+     roleplay:{scene:'At Migros — asking where something is.',
+      lines:[{s:'Du',y:true,t:'[Excuse me — where is the bread?]'},{s:'Verkäufer',y:false,t:'Das Brot finden Sie in Gang drei, auf der rechten Seite.'},{s:'Du',y:true,t:'[Thank him]'},{s:'Verkäufer',y:false,t:'Bitte sehr! Noch etwas?'},{s:'Du',y:true,t:'[Ask where the checkout is]'}],
+      sample:'Entschuldigung — wo ist das Brot? / Danke schön! / Wo ist die Kasse, bitte?'},
+     mission:'Next time you\'re at Migros, read the price tag of 3 items and say the price in German. "Das kostet ___ Franken ___."'},
+    {id:7,level:'A1',title:'Beim Arzt',sub:'At the Doctor',
+     grammar:{title:'Modalverben: müssen & können',
+      rows:[['ich muss','I must / have to','ich kann — I can'],['du musst','you must','du kannst — you can'],['er / sie muss','he / she must','er / sie kann — can'],['ich muss nicht','I don\'t have to','ich kann nicht — I can\'t']],
+      ex:'"Ich muss zum Arzt gehen." · "Können Sie mir helfen?"',
+      q:'Ich ___ einen Termin machen.',ans:'muss',hint:'have to / must → ?'},
+     vocab:[
+      {de:'Ich habe Schmerzen.',en:'I am in pain.',ex:'Ich habe Bauchschmerzen.'},
+      {de:'der Arzt / die Ärztin',en:'doctor (m/f)',ex:'Meine Ärztin heißt Dr. Müller.'},
+      {de:'das Rezept',en:'prescription',ex:'Ich brauche ein Rezept für die Apotheke.'},
+      {de:'die Krankenkasse',en:'health insurance',ex:'Meine Krankenkasse ist CSS.'},
+      {de:'seit wann?',en:'since when?',ex:'Seit wann haben Sie die Schmerzen?'}],
+     roleplay:{scene:'Calling the doctor\'s office to make an appointment.',
+      lines:[{s:'Arzthelferin',y:false,t:'Praxis Dr. Meier, guten Tag.'},{s:'Du',y:true,t:'[Hello — say you\'d like an appointment]'},{s:'Arzthelferin',y:false,t:'Was fehlt Ihnen?'},{s:'Du',y:true,t:'[Describe your symptoms simply]'},{s:'Arzthelferin',y:false,t:'Können Sie am Donnerstag um 9 Uhr?'},{s:'Du',y:true,t:'[Confirm]'}],
+      sample:'Guten Tag. Ich möchte einen Termin machen. Ich habe Kopfschmerzen seit zwei Tagen. Ja, Donnerstag um 9 Uhr ist gut. Danke!'},
+     mission:'Look up the German name for one health item in your medicine cabinet. You now know that word. Write it down.'},
+    {id:8,level:'A1',title:'Das Wetter',sub:'The Weather',
+     grammar:{title:'Es ist / Es gibt / Es regnet',
+      rows:[['Es ist sonnig / bewölkt.','It is sunny / cloudy.',''],['Es ist kalt / warm / heiß.','It is cold / warm / hot.',''],['Es regnet. / Es schneit.','It is raining. / snowing.',''],['Es gibt Gewitter.','There is a thunderstorm.',''],['Wie viel Grad?','How many degrees?','Zehn Grad — 10°C']],
+      ex:'"Wie ist das Wetter heute?" — "Es ist sonnig und 18 Grad. Perfekt!"',
+      q:'Es ___ heute — nehmen Sie einen Schirm.',ans:'regnet',hint:'It is raining → Es ___t'},
+     vocab:[
+      {de:'das Wetter',en:'the weather',ex:'Das Wetter heute ist schön.'},
+      {de:'sonnig / regnerisch',en:'sunny / rainy',ex:'Es ist sonnig — kein Regen!'},
+      {de:'bewölkt',en:'cloudy',ex:'Heute ist es bewölkt aber warm.'},
+      {de:'die Temperatur',en:'the temperature',ex:'Die Temperatur ist 14 Grad.'},
+      {de:'der Schirm',en:'the umbrella',ex:'Nimm den Schirm — es regnet!'}],
+     roleplay:{scene:'Small talk with neighbor about the weather while checking the mail.',
+      lines:[{s:'Nachbarin',y:false,t:'Guten Morgen, Nihan! Schönes Wetter heute, oder?'},{s:'Du',y:true,t:'[Agree and say the temperature]'},{s:'Nachbarin',y:false,t:'Ja! Morgen soll es aber regnen...'},{s:'Du',y:true,t:'[React and say what you plan to do]'},{s:'Nachbarin',y:false,t:'Schönen Tag noch!'}],
+      sample:'Guten Morgen! Ja, wirklich schön — etwa 18 Grad heute! Oh, morgen regnet es? Dann bleibe ich zu Hause und koche. Schönen Tag!'},
+     mission:'Check the weather for tomorrow. Say the forecast in German to yourself: "Morgen ist es ___ und ___ Grad."'}
+  ]
+};
+function allVocab(t){return D[t].flatMap(l=>l.vocab)}
+function rndOptions(t,correct){
+  const pool=allVocab(t).filter(v=>v.de!==correct.de);
+  const shuffled=pool.sort(()=>Math.random()-0.5).slice(0,2);
+  return [correct,...shuffled].sort(()=>Math.random()-0.5);
+}
+function loadState(){try{const s=localStorage.getItem('mlv3');return s?JSON.parse(s):null}catch(e){return null}}
+function saveState(s){try{localStorage.setItem('mlv3',JSON.stringify(s))}catch(e){}}
+const defaultState={screen:'home',tutor:null,lesson:0,step:0,vocabIdx:0,vocabFlipped:[],ansInput:'',ansShown:false,quizOpts:[],quizPick:null,quizIdx:0,completed:{max:[],lena:[]}};
+let S=loadState()||JSON.parse(JSON.stringify(defaultState));
+function u(o){Object.assign(S,o);saveState(S);render()}
+function goLesson(t,li){
+  const L=D[t][li];
+  const prevVocab=li>0?D[t][li-1].vocab:null;
+  const quizOpts=prevVocab?[0,1,2].map(i=>rndOptions(t,prevVocab[i])):[];
+  u({screen:'lesson',tutor:t,lesson:li,step:prevVocab?0:1,vocabFlipped:[],ansInput:'',ansShown:false,quizOpts,quizPick:null,quizIdx:0});
+}
+const STEPS_NO_QUIZ=4,STEPS_QUIZ=5;
+function totalSteps(){return S.step===0||S.quizOpts.length===0?STEPS_NO_QUIZ:STEPS_QUIZ}
+function tutorColor(t){return t==='max'?'#c8220a':'#0a7a5e'}
+function render(){
+  const app=document.getElementById('app');
+  if(S.screen==='home') app.innerHTML=homeScreen();
+  else if(S.screen==='dash') app.innerHTML=dashScreen();
+  else if(S.screen==='lesson') app.innerHTML=lessonScreen();
+}
+function homeScreen(){
+  return`<div class="screen" style="padding:32px 20px 24px">
+<h2 style="display:none">Max and Lena German tutor home screen</h2>
+<div class="home-logo">Max &amp; Lena</div>
+<div class="home-sub">Hochdeutsch · A1 → B1 · FIDE &amp; TELC prep</div>
+${['max','lena'].map(t=>{const T=t==='max'?{n:'Max',f:'Murat',c:'#c8220a',bg:'#fdf0ee',i:'M',tag:'Greetings to grammar — your path to B1'}:{n:'Lena',f:'Nihan',c:'#0a7a5e',bg:'#e8f5f1',i:'L',tag:'Schritt für Schritt — C-Permit ready'};
+return`<div class="tutor-card" onclick="u({screen:'dash',tutor:'${t}'})">
+  <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+    <div class="avatar" style="background:${T.bg};color:${T.c}">${T.i}</div>
+    <div><div style="font-size:19px;font-weight:700;color:#1a1a1a">${T.n}</div><div style="font-size:13px;color:#888;margin-top:1px">for ${T.f}</div></div>
+    <div style="margin-left:auto;font-size:22px;color:${T.c}">→</div>
+  </div>
+  <div style="font-size:14px;color:#666">${T.tag}</div>
+  <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+    <div style="flex:1;height:4px;background:#e8e6e0;border-radius:4px;overflow:hidden"><div style="width:${Math.round((S.completed[t]||[]).length/D[t].length*100)}%;height:100%;background:${T.c};border-radius:4px"></div></div>
+    <span style="font-size:12px;color:#aaa">${(S.completed[t]||[]).length}/${D[t].length}</span>
+  </div>
+</div>`}).join('')}
+<div class="info-strip">
+  <strong>Goal:</strong> FIDE B1 · TELC Deutsch B1 · Goethe B1<br>
+  All lessons in standard <strong>Hochdeutsch</strong>. GE Vernova is English — German is for life in Switzerland and your C permit application in July 2028.
+</div></div>`}
+function dashScreen(){
+  const t=S.tutor,T=t==='max'?{n:'Max',f:'Murat',c:'#c8220a',bg:'#fdf0ee',i:'M'}:{n:'Lena',f:'Nihan',c:'#0a7a5e',bg:'#e8f5f1',i:'L'};
+  const done=S.completed[t]||[];
+  return`<div class="screen">
+<h2 style="display:none">Lesson dashboard for ${T.n}</h2>
+<div class="topbar">
+  <button class="btn btn-ghost" style="font-size:22px;padding:4px 8px;border:none" onclick="u({screen:'home'})">←</button>
+  <div>
+    <div class="topbar-title">${T.n} — ${T.f}</div>
+    <div class="topbar-sub">${done.length}/${D[t].length} lessons complete</div>
+  </div>
+  <div class="avatar" style="width:36px;height:36px;font-size:14px;background:${T.bg};color:${T.c}">${T.i}</div>
+</div>
+<div class="content">
+  <div class="progress-bar"><div class="progress-fill" style="width:${Math.round(done.length/D[t].length*100)}%;background:${T.c}"></div></div>
+  ${D[t].map((l,i)=>{const isDone=done.includes(l.id);const isNext=!isDone&&(i===0||done.includes(D[t][i-1]?.id));
+  return`<div class="lesson-row" onclick="goLesson('${t}',${i})" style="${isNext?'border-color:'+T.c+';border-width:2px':''}">
+    <div class="lesson-dot" style="background:${isDone?T.bg:isNext?T.c+'22':'#f0efea'};color:${isDone?T.c:isNext?T.c:'#aaa'};font-size:${isDone?'18px':'14px'}">${isDone?'✓':l.id}</div>
+    <div style="flex:1;min-width:0">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">
+        <span class="badge badge-${l.level.toLowerCase()}">${l.level}</span>
+        <span style="font-weight:600;font-size:15px;color:#1a1a1a">${l.title}</span>
+      </div>
+      <div style="font-size:13px;color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${l.sub}</div>
+    </div>
+    <div style="color:#ccc;font-size:18px;flex-shrink:0">›</div>
+  </div>`}).join('')}
+  <div style="height:16px"></div>
+</div></div>`}
+function lessonScreen(){
+  const t=S.tutor,T=t==='max'?{n:'Max',c:'#c8220a',bg:'#fdf0ee',i:'M'}:{n:'Lena',c:'#0a7a5e',bg:'#e8f5f1',i:'L'};
+  const L=D[t][S.lesson];
+  const hasQuiz=S.quizOpts&&S.quizOpts.length>0;
+  const steps=hasQuiz?['quiz','grammar','vocab','roleplay','mission']:['grammar','vocab','roleplay','mission'];
+  const curStep=steps[S.step];
+  const isLast=S.step===steps.length-1;
+  let content='';
+  if(curStep==='quiz'){
+    const qi=S.quizIdx||0;
+    if(qi>=3){content=`<div style="text-align:center;padding:20px 0">
+      <div style="font-size:48px;margin-bottom:12px">🎯</div>
+      <div style="font-size:20px;font-weight:700;margin-bottom:8px">Warm-Up done!</div>
+      <div style="font-size:14px;color:#888">You remembered ${S.quizScore||0} out of 3 words from last lesson.</div>
+    </div>`;
+    }else{
+      const opts=S.quizOpts[qi]||[];
+      const correct=D[t][S.lesson-1].vocab[qi];
+      content=`<div>
+        <div style="font-size:13px;color:#888;margin-bottom:16px">Word ${qi+1} of 3 — from last lesson</div>
+        <div class="card" style="text-align:center;padding:24px">
+          <div class="quiz-de">${correct.de}</div>
+          <div style="font-size:13px;color:#aaa;margin-top:4px">What does this mean?</div>
+        </div>
+        ${opts.map(o=>`<button class="quiz-option ${S.quizPick===o.de?(o.de===correct.de?'quiz-correct':'quiz-wrong'):''}" onclick="handleQuiz('${t}',${qi},'${o.de.replace(/'/g,"\\'")}')">${o.en}</button>`).join('')}
+      </div>`;
+    }
+  }else if(curStep==='grammar'){
+    const g=L.grammar;
+    content=`<div>
+      <div style="font-size:15px;font-weight:700;color:#1a1a1a;margin-bottom:14px">${g.title}</div>
+      <table class="conj-table">${g.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>
+      <div class="example-box"><span style="font-size:11px;font-weight:600;color:#aaa;display:block;margin-bottom:4px">EXAMPLE</span>${g.ex}</div>
+      <div style="font-size:14px;font-weight:600;margin-bottom:6px;color:#1a1a1a">Quick check:</div>
+      <div style="font-size:14px;color:#555;margin-bottom:8px">${g.q}</div>
+      <input class="input-field" type="text" placeholder="Your answer..." value="${S.ansInput||''}" oninput="u({ansInput:this.value,ansShown:false})">
+      ${S.ansShown?`<div class="check-result ${(S.ansInput||'').trim().toLowerCase()===g.ans.toLowerCase()?'check-ok':'check-no'}">${(S.ansInput||'').trim().toLowerCase()===g.ans.toLowerCase()?'Richtig! ✓':'Answer: "'+g.ans+'" — Hint: '+g.hint}</div>`:''}
+      <button class="btn" style="margin-top:10px;width:100%;padding:14px" onclick="u({ansShown:true})">Check answer</button>
+    </div>`;
+  }else if(curStep==='vocab'){
+    const fl=S.vocabFlipped||[];
+    content=`<div>
+      <div class="flip-hint">Tap each card to reveal the example sentence</div>
+      ${L.vocab.map((v,i)=>`<div class="vocab-flip" onclick="flipVocab(${i})">
+        <div class="vocab-de">${v.de}</div>
+        <div class="vocab-en">${v.en}</div>
+        ${fl.includes(i)?`<div class="vocab-ex">${v.ex}</div>`:''}
+      </div>`).join('')}
+    </div>`;
+  }else if(curStep==='roleplay'){
+    const r=L.roleplay;
+    content=`<div>
+      <div style="font-size:14px;color:#555;margin-bottom:14px;line-height:1.5">${r.scene}</div>
+      ${r.lines.map(l=>`<div class="roleplay-bubble ${l.y?'bubble-you':'bubble-other'}">
+        <span class="bubble-label ${l.y?'bubble-you-label':''}">${l.s}</span>${l.t}
+      </div>`).join('')}
+      <div class="sample-box"><span style="font-size:11px;font-weight:600;color:#aaa;display:block;margin-bottom:4px">SAMPLE ANSWER</span>${r.sample}</div>
+    </div>`;
+  }else if(curStep==='mission'){
+    content=`<div>
+      <div class="mission-box">
+        <div class="mission-title">YOUR MISSION</div>
+        <div style="font-size:16px;line-height:1.7">${L.mission}</div>
+      </div>
+      <div style="font-size:13px;color:#888;margin-top:14px;line-height:1.6">A real-world task is worth more than extra study time. Small actions, done today, build fluency faster than anything else.</div>
+    </div>`;
+  }
+  const stepLabels=hasQuiz?['Warm-Up','Grammar','Vocabulary','Roleplay','Homework']:['Grammar','Vocabulary','Roleplay','Homework'];
+  const pct=Math.round((S.step+1)/steps.length*100);
+  return`<div class="screen">
+<h2 style="display:none">Lesson: ${L.title}</h2>
+<div class="topbar">
+  <button class="btn btn-ghost" style="font-size:22px;padding:4px 8px;border:none" onclick="u({screen:'dash'})">←</button>
+  <div style="flex:1">
+    <div class="topbar-title">${L.title}</div>
+    <div style="display:flex;align-items:center;gap:6px;margin-top:4px">
+      <span class="badge badge-${L.level.toLowerCase()}">${L.level}</span>
+      <span style="font-size:12px;color:#aaa">${stepLabels[S.step]}</span>
+    </div>
+  </div>
+</div>
+<div style="padding:0 16px 4px">
+  <div class="progress-bar" style="margin:8px 0 0"><div class="progress-fill" style="width:${pct}%;background:${T.c}"></div></div>
+  <div class="step-row">${steps.map((_,i)=>`<div class="step-pip ${i<S.step?'done':''}" style="${i===S.step?'background:'+T.c+';width:24px;border-radius:4px':''}"></div>`).join('')}</div>
+</div>
+<div class="content" style="padding-top:4px">${content}<div style="height:8px"></div></div>
+<div class="bottombar">
+  ${S.step>0?`<button class="btn" style="padding:14px 18px" onclick="u({step:S.step-1,ansInput:'',ansShown:false,quizPick:null})">←</button>`:'<div style="width:52px"></div>'}
+  <button class="btn btn-fill" style="background:${T.c};border-color:${T.c}" onclick="nextStep('${t}',${S.lesson})">${isLast?'Complete ✓':'Next →'}</button>
+</div></div>`}
+function handleQuiz(t,qi,pick){
+  const correct=D[t][S.lesson-1].vocab[qi];
+  const isOk=pick===correct.de;
+  u({quizPick:pick});
+  setTimeout(()=>{
+    const newScore=(S.quizScore||0)+(isOk?1:0);
+    if(qi<2){u({quizIdx:qi+1,quizPick:null,quizScore:newScore})}
+    else{u({quizIdx:3,quizScore:newScore})}
+  },700);
+}
+function flipVocab(i){const fl=[...(S.vocabFlipped||[])];const idx=fl.indexOf(i);if(idx>-1)fl.splice(idx,1);else fl.push(i);u({vocabFlipped:fl})}
+function nextStep(t,li){
+  const L=D[t][li];
+  const hasQuiz=S.quizOpts&&S.quizOpts.length>0;
+  const steps=hasQuiz?['quiz','grammar','vocab','roleplay','mission']:['grammar','vocab','roleplay','mission'];
+  if(S.step==='quiz'&&S.quizIdx<3){return}
+  if(S.step<steps.length-1){u({step:S.step+1,ansInput:'',ansShown:false,quizPick:null,vocabFlipped:[]})}
+  else{
+    const done=new Set(S.completed[t]||[]);
+    done.add(L.id);
+    const c={...S.completed,[t]:[...done]};
+    u({completed:c,screen:'complete_tmp'});
+    document.getElementById('app').innerHTML=completeScreen(t,L,T=>tutorColor(T));
+    saveState(S);
+  }
+}
+function completeScreen(t,L,colorFn){
+  const T=t==='max'?{n:'Max',c:'#c8220a',bg:'#fdf0ee'}:{n:'Lena',c:'#0a7a5e',bg:'#e8f5f1'};
+  return`<div class="screen" style="padding:32px 20px">
+<h2 style="display:none">Lesson complete</h2>
+<div style="text-align:center;margin-bottom:28px">
+  <div class="complete-icon" style="background:${T.bg};color:${T.c}">✓</div>
+  <div style="font-size:22px;font-weight:700;margin-bottom:6px">Lektion ${L.id} abgeschlossen!</div>
+  <div style="font-size:15px;color:#888">${L.title} — ${L.sub}</div>
+</div>
+<div style="margin-bottom:20px">
+  <div style="font-size:12px;font-weight:700;color:#aaa;letter-spacing:1px;margin-bottom:10px">WORDS YOU LEARNED</div>
+  ${L.vocab.map(v=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #f0efea;font-size:14px"><span style="font-weight:600">${v.de}</span><span style="color:#888">${v.en}</span></div>`).join('')}
+</div>
+<div class="mission-box" style="margin-bottom:24px">
+  <div class="mission-title">YOUR MISSION</div>
+  <div style="font-size:15px;line-height:1.7">${L.mission}</div>
+</div>
+<button class="btn btn-fill" style="background:${T.c};border-color:${T.c};width:100%;padding:16px;font-size:16px" onclick="u({screen:'dash'})">Back to lessons →</button>
+</div>`}
+render();
+</script>
+</body>
+</html>
